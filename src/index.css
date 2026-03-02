@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --accent: #fde047;
+  --accent-muted: rgba(253, 224, 71, 0.2);
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --border-color: rgba(253, 224, 71, 0.1);
+}
+
+[data-theme='noir'] {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --accent: #ffffff;
+  --accent-muted: rgba(255, 255, 255, 0.1);
+  --text-primary: #d1d5db;
+  --text-secondary: #6b7280;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  @apply antialiased overflow-x-hidden transition-colors duration-300;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(20, 20, 30, 0.4) 0%, transparent 100%),
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 100%, 100% 4px, 100% 100%;
+}
+
+/* Bat-Computer Scanline Effect */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  z-index: 100;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 101;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.1; }
+  5% { opacity: 0.2; }
+  10% { opacity: 0.1; }
+  15% { opacity: 0.3; }
+  20% { opacity: 0.1; }
+  25% { opacity: 0.2; }
+  30% { opacity: 0.1; }
+  35% { opacity: 0.3; }
+  40% { opacity: 0.1; }
+  45% { opacity: 0.2; }
+  50% { opacity: 0.1; }
+  55% { opacity: 0.3; }
+  60% { opacity: 0.1; }
+  65% { opacity: 0.2; }
+  70% { opacity: 0.1; }
+  75% { opacity: 0.3; }
+  80% { opacity: 0.1; }
+  85% { opacity: 0.2; }
+  90% { opacity: 0.1; }
+  95% { opacity: 0.3; }
+  100% { opacity: 0.1; }
+}
+
+/* Custom scrollbar for tactical feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fde047;
+}
+
+.bat-glow {
+  box-shadow: 0 0 15px var(--accent-muted);
+}
+
+.bat-border {
+  border: 1px solid var(--border-color);
+}
+
+.bat-border-active {
+  border: 1px solid var(--accent);
+}
